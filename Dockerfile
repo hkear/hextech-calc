@@ -4,6 +4,13 @@
 # =================================================
 
 FROM python:3.12-slim
+# 替换debian国内apt源
+RUN sed -i "s@deb.debian.org@mirrors.aliyun.com@g; s@security.debian.org@mirrors.aliyun.com@g" /etc/apt/sources.list.d/debian.sources
+# pip国内源全局生效
+ENV PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+ENV PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
+# 关闭apt交互弹窗，消除debconf报错日志
+ENV DEBIAN_FRONTEND=noninteractive
 
 LABEL maintainer="hextech-calc"
 LABEL description="League of Legends Hextech Augment Calculator"

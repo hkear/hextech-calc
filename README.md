@@ -1,5 +1,8 @@
 # 海克斯增幅计算器 - Hextech Augment Calculator
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)](LICENSE)
+
+
 分析英雄联盟海克斯增幅（Hextech Augments）对每个英雄技能的增益效果。
 ## 镜像源
 默认使用了腾讯云，自行修改Dockerfile的apt源即可
@@ -108,3 +111,7 @@ docker save hextech-calc:latest | gzip > hextech-calc.tar.gz
 docker load < hextech-calc.tar.gz
 docker compose up -d
 ```
+
+## License
+
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
